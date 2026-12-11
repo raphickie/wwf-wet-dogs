@@ -1,6 +1,6 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ring Friends · Аркада</title>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WET DOGS</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#11141b;color:#f5f3eb;font:16px/1.5 system-ui}main{max-width:980px;margin:auto;padding:clamp(16px,4vw,48px)}h1{font-size:clamp(32px,7vw,72px);line-height:1;margin:0 0 24px;letter-spacing:-.06em}button,.pick{display:inline-block;font:inherit;font-weight:650;border:1px solid #596374;border-radius:6px;padding:.55em 1em;color:inherit;background:#252b36;cursor:pointer}button:disabled{opacity:.5}#play{background:#e2fa65;color:#131610}#screen{height:min(68vh,660px);background:#07080a}#status{color:#d5dda7}input{max-width:100%}#arena p{font-size:14px}
-</style><main><h1>Ring Friends</h1><section id="setup"><p>Для первого запуска выбери ZIP с аркадной WWF WrestleMania версии 1.30. Браузер запомнит игру на этом устройстве.</p><input id="rom" aria-label="Архив игры" type="file" accept=".zip"><button id="play" disabled>Играть</button></section>
+</style><main><h1>WET DOGS</h1><section id="setup"><input id="rom" aria-label="Архив игры" type="file" accept=".zip" hidden><button id="play" disabled>Play</button></section>
 <p id="status" role="status"></p><section id="arena" hidden><div id="screen"><div id="game"></div></div><p><button id="coin" disabled>Монета (5)</button> <button id="start" disabled>Старт (1)</button></p><p>Стрелки — движение · Z X C A S D — приёмы</p></section></main>
 <script src="./controls.js"></script><script type="module" src="./app.mjs"></script></html>

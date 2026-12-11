@@ -1,7 +1,6 @@
 import {buildROM} from './patch.mjs';
 const $=id=>document.getElementById(id);
 const status=message=>{$('status').textContent=message;};
-const selected=()=> $('rom').files[0]||saved;
 let saved, db;
 const opened=new Promise(resolve=>{
   try{
@@ -26,17 +25,23 @@ async function json(path){
   if(!res.ok) throw Error('Не удалось загрузить '+path);
   return res.json();
 }
-$('rom').onchange=()=>{$('play').disabled=!selected();};
 await opened;
-$('play').disabled=!selected();
-if(saved)status('Архив сохранён. Можно играть.');
-$('play').onclick=async()=>{
-  const file=selected();
+$('play').disabled=false;
+$('play').onclick=()=>{
+  if(saved) start(saved);
+  else $('rom').click();
+};
+$('rom').onchange=()=>{
+  const file=$('rom').files[0];
+  $('rom').value='';
+  if(file) start(file);
+};
+async function start(file){
   $('play').disabled=$('rom').disabled=true;
   try{
     status('Проверяем архив…');
     const blob=await buildROM(file,await json('./manifest.json'),name=>json('./patches/'+name),status);
-    if(file!==saved){try{remember(file);}catch{}}
+    if(file!==saved){saved=file;try{remember(file);}catch{}}
     window.EJS_player='#game';
     window.EJS_core='mame2003_plus';
     window.EJS_gameName='wwfmania';
@@ -50,5 +55,5 @@ $('play').onclick=async()=>{
     script.src=window.EJS_pathtodata+'loader.js';
     script.onerror=()=>{status('Не удалось скачать эмулятор. Проверь подключение и повтори запуск.');$('setup').hidden=false;$('arena').hidden=true;$('play').disabled=$('rom').disabled=false;script.remove();};
     document.body.append(script);
-  }catch(error){status(error.message);$('play').disabled=$('rom').disabled=false;}
-};
+  }catch(error){saved=undefined;status(error.message);$('play').disabled=$('rom').disabled=false;}
+}
