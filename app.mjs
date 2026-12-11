@@ -26,6 +26,7 @@ async function json(path){
   return res.json();
 }
 await opened;
+$('first-run').hidden=Boolean(saved);
 $('play').disabled=false;
 $('play').onclick=()=>{
   if(saved) start(saved);
@@ -42,6 +43,7 @@ async function start(file){
     status('Проверяем архив…');
     const blob=await buildROM(file,await json('./manifest.json'),name=>json('./patches/'+name),status);
     if(file!==saved){saved=file;try{remember(file);}catch{}}
+    $('first-run').hidden=true;
     window.EJS_player='#game';
     window.EJS_core='mame2003_plus';
     window.EJS_gameName='wwfmania';
@@ -55,5 +57,5 @@ async function start(file){
     script.src=window.EJS_pathtodata+'loader.js';
     script.onerror=()=>{status('Не удалось скачать эмулятор. Проверь подключение и повтори запуск.');$('setup').hidden=false;$('arena').hidden=true;$('play').disabled=$('rom').disabled=false;script.remove();};
     document.body.append(script);
-  }catch(error){saved=undefined;status(error.message);$('play').disabled=$('rom').disabled=false;}
+  }catch(error){saved=undefined;$('first-run').hidden=false;status(error.message);$('play').disabled=$('rom').disabled=false;}
 }
